@@ -1,9 +1,21 @@
-<link rel="stylesheet" href="style.css">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Mini Tycoon - Shopping Mall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
 <div class="game">
+
   <header class="topbar">
     <div>
       <div class="eyebrow">YOUR BUSINESS EMPIRE</div>
-      <h1>Mini Tycoon <span>🏬</span></h1>
+      <h1>Mini Tycoon 🏬</h1>
     </div>
     <div class="level">LEVEL <span id="level">1</span></div>
   </header>
@@ -11,12 +23,10 @@
   <section class="money-panel">
     <div class="money-label">YOUR BALANCE</div>
     <div class="money" id="money">$500</div>
-    <div class="income">⚡ $<span id="income">5</span> / second</div>
-
+    <div class="income">⚡ <span id="income">$5</span> / second</div>
     <div class="pending">
       Uncollected earnings: <strong id="pending">$0</strong>
     </div>
-
     <button id="collectBtn" class="collect-btn">
       💰 Collect Earnings
     </button>
@@ -33,44 +43,56 @@
 
     <div class="mall-visual">
       <div class="mall-sky">☀️</div>
-      <div class="mall-building">
-        <div class="mall-sign">MINI MALL</div>
-        <div class="mall-windows">
-          <span>🛍️</span>
-          <span>☕</span>
-          <span>🎬</span>
-        </div>
-        <div class="mall-door">🚪</div>
+      <div id="mallBuilding" class="mall-building"></div>
+      <div class="customer-lane" id="customerLane"></div>
+      <div class="mall-ground">YOUR BUSINESS EMPIRE</div>
+    </div>
+
+    <div class="floor-panel">
+      <div>
+        <strong>🏢 Mall Expansion</strong>
+        <p id="floorDescription">You own 1 floor</p>
       </div>
-      <div class="mall-ground">YOUR BUSINESS EMPIRE STARTS HERE</div>
+      <button id="expandBtn" class="expand-btn">
+        Unlock Floor 2
+      </button>
     </div>
   </section>
 
   <section class="business-section">
     <div class="section-heading">
       <h2>Your Businesses</h2>
-      <span class="count" id="businessCount">1 / 3</span>
+      <span class="count" id="businessCount">1 / 6</span>
     </div>
-
     <div id="businessList"></div>
   </section>
 
   <section class="stats">
     <div class="stat-card">
       <span>🏪</span>
-      <div><small>Businesses</small><strong id="statBusinesses">1</strong></div>
+      <div>
+        <small>Businesses</small>
+        <strong id="statBusinesses">1</strong>
+      </div>
     </div>
     <div class="stat-card">
       <span>📈</span>
-      <div><small>Total income</small><strong id="statIncome">$5/s</strong></div>
+      <div>
+        <small>Total income</small>
+        <strong id="statIncome">$5/s</strong>
+      </div>
     </div>
   </section>
 
   <footer>
-    <span>MINI TYCOON</span>
-    <span>Build your empire. 💼</span>
+    <span>MINI TYCOON V2</span>
+    <span>Build your empire 💼</span>
   </footer>
+
 </div>
 
 <div id="toast" class="toast"></div>
+
 <script src="script.js"></script>
+</body>
+</html>
