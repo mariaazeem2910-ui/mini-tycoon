@@ -196,34 +196,43 @@ h2 {
   z-index: 3;
 }
 
+
 .customer-lane {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 24px;
+  bottom: 18px;
   height: 34px;
-  z-index: 4;
+  z-index: 5;
   overflow: hidden;
   pointer-events: none;
+
+  background: rgba(230, 230, 210, 0.65);
+  border-top: 2px dashed #87958a;
+  border-bottom: 2px solid #87958a;
 }
 
 .customer {
   position: absolute;
   left: -35px;
-  bottom: 0;
+  bottom: 1px;
   font-size: 24px;
-  animation: walkAcross linear infinite;
+  animation-name: walkAcross;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   filter: drop-shadow(1px 2px 1px #5556);
 }
 
 @keyframes walkAcross {
   from {
-    transform: translateX(0);
+    left: -35px;
   }
+
   to {
-    transform: translateX(600px);
+    left: 100%;
   }
 }
+
 
 .floor-panel {
   background: #1b293c;
