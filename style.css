@@ -6,8 +6,13 @@ body {
   margin: 0;
   padding: 18px 12px;
   background: #101827;
-  color: #ffffff;
+  color: white;
   font-family: Arial, sans-serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .game {
@@ -20,6 +25,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
 }
 
 .eyebrow {
@@ -34,8 +40,9 @@ h1 {
   margin: 7px 0 0;
 }
 
-h1 span {
-  font-size: 22px;
+h2 {
+  font-size: 18px;
+  margin: 7px 0 0;
 }
 
 .level {
@@ -57,7 +64,6 @@ h1 span {
   border-radius: 19px;
   background: linear-gradient(135deg, #164e48, #087c65);
   text-align: center;
-  box-shadow: 0 8px 25px #0003;
 }
 
 .money-label {
@@ -92,22 +98,18 @@ h1 span {
   color: #33240a;
   font-weight: bold;
   font-size: 15px;
-  cursor: pointer;
 }
 
-.collect-btn:active,
-.action-btn:active {
-  transform: scale(.97);
+.collect-btn:disabled,
+.action-btn:disabled,
+.expand-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
 }
 
 .mall-section,
 .business-section {
   margin-top: 26px;
-}
-
-h2 {
-  font-size: 18px;
-  margin: 7px 0 0;
 }
 
 .mall-icon {
@@ -116,10 +118,14 @@ h2 {
 
 .mall-visual {
   margin-top: 13px;
-  height: 190px;
+  height: 230px;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(#78c9ee, #d4effb 70%, #81c77a 70%);
+  background: linear-gradient(
+    #78c9ee 0%,
+    #d4effb 65%,
+    #81c77a 65%
+  );
   position: relative;
   display: flex;
   justify-content: center;
@@ -128,27 +134,29 @@ h2 {
 
 .mall-sky {
   position: absolute;
-  right: 23px;
-  top: 12px;
+  right: 20px;
+  top: 10px;
   font-size: 23px;
 }
 
 .mall-building {
-  background: #e8edf4;
-  width: 75%;
-  height: 125px;
-  border: 5px solid #b3c1d3;
-  border-radius: 8px 8px 2px 2px;
-  text-align: center;
   position: relative;
-  padding-top: 9px;
+  z-index: 2;
+  width: 78%;
+  min-height: 105px;
+  background: #e8edf4;
+  border: 5px solid #aabbd0;
+  border-radius: 8px;
+  padding: 9px 8px;
   box-shadow: 0 7px 0 #73879a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .mall-sign {
-  display: inline-block;
   background: #164e48;
-  color: white;
   padding: 5px 15px;
   border-radius: 4px;
   font-weight: bold;
@@ -156,36 +164,97 @@ h2 {
   letter-spacing: 2px;
 }
 
-.mall-windows {
+.mall-floor {
+  width: 100%;
   display: flex;
   justify-content: space-around;
-  margin-top: 13px;
+  gap: 5px;
+  padding: 5px;
+  background: #d6e2ed;
+  border: 2px solid #9bafc3;
+  border-radius: 5px;
 }
 
-.mall-windows span {
+.mall-store {
+  width: 42px;
+  height: 35px;
+  display: grid;
+  place-items: center;
   background: #b7e4f5;
   border: 3px solid #7896ac;
-  padding: 5px;
-  font-size: 17px;
   border-radius: 4px;
-}
-
-.mall-door {
-  position: absolute;
-  bottom: 0;
-  left: 43%;
-  background: #68849c;
-  padding: 3px 10px;
-  font-size: 13px;
+  font-size: 17px;
 }
 
 .mall-ground {
   position: absolute;
-  bottom: 7px;
+  bottom: 5px;
   color: #285b38;
   font-size: 9px;
   font-weight: bold;
   letter-spacing: 1px;
+  z-index: 3;
+}
+
+.customer-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 34px;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.customer {
+  position: absolute;
+  left: -35px;
+  bottom: 0;
+  font-size: 24px;
+  animation: walkAcross linear infinite;
+  filter: drop-shadow(1px 2px 1px #5556);
+}
+
+@keyframes walkAcross {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(600px);
+  }
+}
+
+.floor-panel {
+  background: #1b293c;
+  border: 1px solid #293a51;
+  border-radius: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.floor-panel strong {
+  font-size: 13px;
+}
+
+.floor-panel p {
+  color: #9eafc7;
+  font-size: 11px;
+  margin: 5px 0 0;
+}
+
+.expand-btn {
+  background: #d49b35;
+  color: #241a09;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: bold;
 }
 
 .count {
@@ -224,7 +293,7 @@ h2 {
 }
 
 .business-info h3 {
-  font-size: 15px;
+  font-size: 14px;
   margin: 0 0 5px;
 }
 
@@ -242,9 +311,9 @@ h2 {
 }
 
 .business-actions {
+  margin-top: 14px;
   display: flex;
   gap: 8px;
-  margin-top: 14px;
 }
 
 .action-btn {
@@ -256,17 +325,17 @@ h2 {
   color: white;
   font-size: 11px;
   font-weight: bold;
-  cursor: pointer;
-}
-
-.action-btn:disabled {
-  opacity: .45;
-  cursor: not-allowed;
 }
 
 .unlock-btn {
   background: #d49b35;
   color: #241a09;
+}
+
+.locked-info {
+  color: #d4b66d;
+  font-size: 10px;
+  margin-top: 8px;
 }
 
 .stats {
@@ -277,6 +346,7 @@ h2 {
 
 .stat-card {
   flex: 1;
+  min-width: 0;
   background: #1b293c;
   padding: 13px;
   border-radius: 12px;
@@ -336,7 +406,8 @@ footer {
     font-size: 32px;
   }
 
-  .business-actions {
+  .floor-panel {
+    align-items: flex-start;
     flex-direction: column;
   }
 }
